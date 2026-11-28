@@ -139,7 +139,7 @@ RUN chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/stora
     chown root:root /var/www/html
 
 # Документация по образу: https://hub.docker.com/_/nginx
-FROM nginx:alpine AS nginx_prod
+FROM nginx:1.31-alpine AS nginx_prod
 
 COPY configs/nginx.conf.prod /etc/nginx/nginx.conf
 
