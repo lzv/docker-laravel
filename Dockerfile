@@ -30,8 +30,7 @@ ARG APP_KEY_FILE="/tmp/key_file"
 ARG DB_PASSWORD_FILE="/tmp/db_pass_file"
 RUN touch ${APP_KEY_FILE} && touch ${DB_PASSWORD_FILE}
 
-# Образ workspace предназначен для создания проекта и работы с пакетами composer,
-# а также работы с npm и запуска vite.
+# Образ workspace предназначен для создания проекта и работы с пакетами composer, а также работы с npm и запуска vite.
 FROM base_builder_php AS workspace
 
 # Удаление ненужных файлов
@@ -73,7 +72,6 @@ FROM base_builder_php AS builder_php_prod
 COPY app /var/www/html/
 
 RUN --mount=type=cache,target=/root/.composer/cache,sharing=locked \
-    --mount=type=secret,id=app-key \
     composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
 # Документация по образу: https://hub.docker.com/_/php
@@ -118,7 +116,6 @@ COPY configs/docker-php-ext-xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-
 COPY app /var/www/html/
 
 RUN --mount=type=cache,target=/root/.composer/cache,sharing=locked \
-    --mount=type=secret,id=app-key \
     composer install --no-interaction --prefer-dist
 
 FROM production AS development
