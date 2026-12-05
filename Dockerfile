@@ -55,13 +55,15 @@ RUN groupmod -g ${GID} www-data && \
     chmod 755 /var/www/html && \
     chown -R www-data:www-data /var/www
 
+RUN cp $PHP_INI_DIR/php.ini-development $PHP_INI_DIR/php.ini
+COPY configs/php-common.ini $PHP_INI_DIR/conf.d/za-custom.ini
+COPY configs/php-dev.ini $PHP_INI_DIR/conf.d/zb-custom.ini
+
 USER www-data
 
 ENV PATH="/var/www/.composer/vendor/bin:${PATH}"
 RUN --mount=type=cache,target=/var/www/.composer/cache,sharing=locked,uid=${UID},gid=${GID} \
     composer global require laravel/installer
-
-COPY configs/php.ini-development $PHP_INI_DIR/php.ini
 
 EXPOSE 5173
 
@@ -93,8 +95,12 @@ COPY --from=builder_php_prod /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.
 COPY --chmod=+x scripts/php-fpm-healthcheck /usr/local/bin/php-fpm-healthcheck
 COPY --chmod=+x scripts/docker-php-entrypoint-prod /usr/local/bin/docker-php-entrypoint
 
-COPY configs/php.ini-production $PHP_INI_DIR/php.ini
-COPY configs/www.conf-production /usr/local/etc/php-fpm.d/www.conf
+RUN cp $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
+COPY configs/php-common.ini $PHP_INI_DIR/conf.d/za-custom.ini
+COPY configs/php-prod.ini $PHP_INI_DIR/conf.d/zb-custom.ini
+
+COPY configs/fpm-common.conf /usr/local/etc/php-fpm.d/za-custom.conf
+COPY configs/fpm-prod.conf /usr/local/etc/php-fpm.d/zb-custom.conf
 
 COPY --from=builder_php_prod /var/www/html/ /var/www/html/
 
@@ -125,8 +131,12 @@ COPY --from=builder_php_dev /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d
 
 COPY --chmod=+x scripts/docker-php-entrypoint-dev /usr/local/bin/docker-php-entrypoint
 
-COPY configs/php.ini-development $PHP_INI_DIR/php.ini
-COPY configs/www.conf-development /usr/local/etc/php-fpm.d/www.conf
+RUN cp $PHP_INI_DIR/php.ini-development $PHP_INI_DIR/php.ini
+COPY configs/php-common.ini $PHP_INI_DIR/conf.d/za-custom.ini
+COPY configs/php-dev.ini $PHP_INI_DIR/conf.d/zb-custom.ini
+
+COPY configs/fpm-common.conf /usr/local/etc/php-fpm.d/za-custom.conf
+COPY configs/fpm-dev.conf /usr/local/etc/php-fpm.d/zb-custom.conf
 
 RUN rm -r /var/www/html
 COPY --from=builder_php_dev /var/www/html/ /var/www/html/
@@ -138,7 +148,7 @@ RUN chown -R www-data:www-data /var/www/html/bootstrap/cache /var/www/html/stora
 # Документация по образу: https://hub.docker.com/_/nginx
 FROM nginx:1.31-alpine AS nginx_prod
 
-COPY configs/nginx.conf.prod /etc/nginx/nginx.conf
+COPY configs/nginx-prod.conf /etc/nginx/nginx.conf
 
 # Т.к. ассеты собраны в образе workspace и находятся на хосте, копируем из с хоста, 
 # а не с builder_php_dev, что бы не добавлять лишнюю зависимость при сборке.
@@ -148,4 +158,4 @@ RUN mkdir -p /var/www/html/storage/app
 
 FROM nginx_prod AS nginx_dev
 
-COPY configs/nginx.conf.dev /etc/nginx/nginx.conf
+COPY configs/nginx-dev.conf /etc/nginx/nginx.conf

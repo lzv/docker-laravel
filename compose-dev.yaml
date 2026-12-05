@@ -49,7 +49,7 @@ services:
         - path: ./app/public
           action: sync
           target: /var/www/html/public
-        - path: ./configs/nginx.conf.dev
+        - path: ./configs/nginx-dev.conf
           action: sync+restart
           target: /etc/nginx/nginx.conf
 
