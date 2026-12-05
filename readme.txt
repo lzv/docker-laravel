@@ -30,7 +30,16 @@ npm run build не выполняется во время сборки, т.к. �
 Для vite можно установить необязательный пакет fontaine: 
 npm i -D fontaine
 
-Затем можно запускать npm run dev. Что бы vite был доступен снаружи, есть несколько путей. Один из них, это прописать в vite.config.js опцию server.host = true. Другой, это в package.json добавить к команде его запуска параметр --host.
+Затем можно запускать npm run dev. Что бы vite был доступен снаружи, нужно прописать опции в разделе server в файле vite.config.js:
+
+host: '0.0.0.0',
+port: 5173,
+strictPort: true,
+origin: 'http://localhost:5173',
+cors: true,
+hmr: {
+    host: 'localhost',
+},
 
 composer run dev нет смысла запускать в контейнере workspace, т.к. сайт работает в другом контейнере, и очереди и логи не будут прочитаны. При желании можно доустановить composer в контейнер development и выполнять команду там. Но лучше установить что-нибудь вроде Laravel Telescope.
 
