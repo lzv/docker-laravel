@@ -6,6 +6,7 @@ services:
       context: .
       dockerfile: ./Dockerfile
       target: nginx_prod
+    image: docker-laravel-prod-nginx:${BUILD_VERSION:-latest}
     restart: unless-stopped
     volumes:
       - app-storage-prod:/var/www/html/storage/app:ro
@@ -20,6 +21,7 @@ services:
       context: .
       dockerfile: ./Dockerfile
       target: production
+    image: docker-laravel-prod-php-fpm:${BUILD_VERSION:-latest}
     restart: unless-stopped
     volumes:
       - app-storage-prod:/var/www/html/storage/app

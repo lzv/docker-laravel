@@ -8,6 +8,7 @@ services:
       args:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
+    image: docker-laravel-dev-workspace:${BUILD_VERSION:-latest}
     restart: unless-stopped
     tty: true
     stdin_open: true
@@ -36,6 +37,7 @@ services:
       context: .
       dockerfile: ./Dockerfile
       target: nginx_dev
+    image: docker-laravel-dev-nginx:${BUILD_VERSION:-latest}
     restart: unless-stopped
     volumes:
       - app-storage:/var/www/html/storage/app:ro
@@ -58,6 +60,7 @@ services:
       context: .
       dockerfile: ./Dockerfile
       target: development
+    image: docker-laravel-dev-php-fpm:${BUILD_VERSION:-latest}
     restart: unless-stopped
     volumes:
       - app-storage:/var/www/html/storage/app
