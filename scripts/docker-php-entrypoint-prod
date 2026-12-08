@@ -5,6 +5,7 @@ set -e
 
 # Запуск от www-data, чтобы файлы лога не создались от root.
 su -s /bin/sh www-data -c "php artisan migrate --force"
+su -s /bin/sh www-data -c "php artisan db:seed --force"
 su -s /bin/sh www-data -c "php artisan optimize"
 
 # first arg is `-f` or `--some-option`
