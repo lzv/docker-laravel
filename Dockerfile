@@ -10,10 +10,13 @@ RUN <<EOF
 
     apt-get update 
 
-    apt-get install -y --no-install-recommends libicu-dev libzip-dev unzip
+    apt-get install -y --no-install-recommends libicu-dev libzip-dev unzip libpng-dev libjpeg62-turbo-dev libfreetype-dev libwebp-dev
     docker-php-ext-install -j$(nproc) intl
     docker-php-ext-install -j$(nproc) zip
     docker-php-ext-install -j$(nproc) pdo_mysql
+
+    docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
+    docker-php-ext-install -j$(nproc) gd
 
     docker-php-ext-install -j$(nproc) pcntl
 
@@ -84,7 +87,7 @@ RUN <<EOF
     set -e
 
     apt-get update 
-    apt-get install -y --no-install-recommends libicu76 libfcgi-bin procps libzip5 zlib1g
+    apt-get install -y --no-install-recommends libicu76 libfcgi-bin procps libzip5 zlib1g libpng16-16t64 libjpeg62-turbo libfreetype6 libwebp7
     apt-get clean
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 EOF
