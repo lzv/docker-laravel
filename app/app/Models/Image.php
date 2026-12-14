@@ -48,7 +48,7 @@ class Image extends Model
             $on_update ? $this->getPrevious() : $this->getOriginal(),
             ['f_150', 'f_700', 'f_original']
         );
-        $files = array_map(fn ($v): string => (string) $v, $files);
+        $files = array_map(strval(...), $files);
 
         // Проверка входных данных. Строки не могут быть пустые, должны быть допустимыми именами файлов, и не могут быть "." и "..".
         // Цель проверки - избежать деструктивных действий при неверных входных данных, например, удаления каталога вместо файла.
@@ -58,7 +58,7 @@ class Image extends Model
             return;
         }
 
-        $files = array_map(fn ($v) => static::PUBLIC_STORAGE_PATH."/".$v, $files);
+        $files = array_map(fn ($v) => static::PUBLIC_STORAGE_PATH.'/'.$v, $files);
 
         DB::afterCommit(function () use ($files): void {
             Storage::disk('public')->delete($files);
