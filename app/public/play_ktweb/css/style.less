@@ -1,0 +1,163 @@
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p,
+blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font,
+img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot,
+thead, tr, th, td {
+	margin:0px;
+	padding:0px;
+	outline:0px;
+	font-size:100%;
+	vertical-align:baseline;
+	background:transparent;
+	-moz-box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	-ms-box-sizing:border-box;
+	box-sizing:border-box;
+}
+
+body, canvas, div {
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	-khtml-user-select: none;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.margins (@top: inherit, @right: inherit, @bottom: inherit, @left: inherit) {
+	margin-top: @top;
+	margin-right: @right;
+	margin-bottom: @bottom;
+	margin-left: @left;
+}
+.paddings (@top: inherit, @right: inherit, @bottom: inherit, @left: inherit) {
+	padding-top: @top;
+	padding-right: @right;
+	padding-bottom: @bottom;
+	padding-left: @left;
+}
+.wh (@v: inherit, @h: inherit) {
+	width: @v;
+	height: @h;
+}
+
+.normal_links () {
+	text-decoration:none;
+	cursor:pointer;
+	color:#1670d3;
+}
+
+img {border: none;}
+
+@p_margin: 10px;
+
+html {
+	min-height:100%;
+	height:100%;
+
+	body {
+		overflow-y: scroll;
+
+		.wh(100%, 100%);
+		min-height:100%;
+		text-align:center;
+		font:12px/1em Arial;
+		background:#eee;
+
+		table {border-collapse:collapse; border-spacing:0;}
+		select, textarea {background:#fff;}
+
+		ul {
+			list-style:none;
+
+			&.contact_data {
+				font-size: 14px;
+				li {
+					margin-bottom: 5px;
+					margin-left: 10px;
+				}
+			}
+		}
+
+		a {
+			.normal_links;
+			&:visited {.normal_links;}
+			&:hover {text-decoration:underline;}
+		}
+
+		div {
+			&#main {
+				min-height:100%;
+				.wh(1622px, auto);
+				display:inline-block;
+				position:relative;
+				text-align:left;
+				background:#fff;
+				padding-bottom: 40px;
+			}
+			&#content {
+				.wh(1622px, auto);
+				display:inline-block;
+				position:relative;
+				padding:10px 10px 10px;
+				text-align: center;
+			}
+			&#game_zone {
+				margin: 0px;
+				padding: 0px;
+				position: relative;
+				display: inline-block;
+				.wh(1602px, 1002px); /* так как у canvas рамка, то не 900*800 */
+			}
+			&#footer {
+				.wh(100%, 50px);
+				text-align:center;
+				border-top:1px solid #ddd;
+				position:absolute;
+				left:0px;
+				bottom:0px;
+				.paddings(4px);
+
+                font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+                font-size: 14px;
+                line-height: 1.42857143;
+                color: #333;
+			}
+		}
+
+		p {
+			.margins(@p_margin, inherit, @p_margin);
+			&.top_down_margin {.margins(@p_margin + 5, inherit, @p_margin + 5)};
+			font-size: 14px;
+			line-height: 1.1em;
+			text-align: justify;
+
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #333;
+
+			&#game_info, &#game_rules {
+				margin-top: 0px;
+				.wh(1602px, auto);
+				display: inline-block;
+				text-align: left;
+			}
+		}
+
+		h1, h2 {
+			.margins(@p_margin + 5, inherit, @p_margin + 5);
+			font-size:large;
+			font-weight:normal;
+		}
+		h2 {
+			font-weight: bold;
+		}
+	}
+}
+
+.clear {clear:both; height:1px; overflow:hidden;}
+.zoom1 {overflow:auto; zoom:1;}
+
+.vam {vertical-align:middle;}
+
+
+.red {color:red;}
+.green {color:green;}

@@ -2,5 +2,13 @@
     "Мой домашний сайт": "My home site",
     "Прямой url": "Direct url",
     "Маршрут": "Route",
-    "Заголовок без ссылки": "Header without link"
+    "Заголовок без ссылки": "Header without link",
+    "Игра Kolobok time в веб": "Game Kolobok time on the web",
+    "назад": "back",
+    "Управление": "Controls",
+    "WASD или стрелки": "WASD or arrow keys",
+    "управление движением": "movement controls",
+    "окно персонажа": "character window",
+    "пауза или выход": "pause or exit",
+    "При клике левой кнопкой мыши по карте, персонаж идет прямо по направлению к указанной точке": "Left-clicking on the map makes the character move directly toward the selected point"
 }

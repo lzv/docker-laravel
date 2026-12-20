@@ -8,7 +8,7 @@ class SiteController extends Controller
 {
     public function playKtweb()
     {
-        return "play-ktweb";
+        return view('play-ktweb');
     }
 
     public function playAsteroids()
