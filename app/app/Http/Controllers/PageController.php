@@ -9,14 +9,19 @@ class PageController extends Controller
 {
     public function index()
     {
+        $model = Page::findOrFail('index');
+        $model->increment('view_counter');
+
         return view('page', [
-            'page' => Page::findOrFail('index'),
+            'page' => $model,
             'show_left_menu' => false
         ]);
     }
 
     public function page(Page $page)
     {
+        $page->increment('view_counter');
+
         return view('page', [
             'page' => $page,
             'show_left_menu' => true
