@@ -10,5 +10,12 @@
     "управление движением": "movement controls",
     "окно персонажа": "character window",
     "пауза или выход": "pause or exit",
-    "При клике левой кнопкой мыши по карте, персонаж идет прямо по направлению к указанной точке": "Left-clicking on the map makes the character move directly toward the selected point"
+    "При клике левой кнопкой мыши по карте, персонаж идет прямо по направлению к указанной точке": "Left-clicking on the map makes the character move directly toward the selected point",
+    "Игра Астероиды": "Game Asteroids",
+    "поворот": "rotate",
+    "ускорение": "accelerate",
+    "выстрел": "shoot",
+    "Счет": "Score",
+    "ИГРА ЗАВЕРШЕНА": "GAME OVER",
+    "Играть заново": "Play again"
 }

@@ -13,7 +13,7 @@ class SiteController extends Controller
 
     public function playAsteroids()
     {
-        return "play-asteroids";
+        return view('play-asteroids');
     }
 
     public function webglSpace()
