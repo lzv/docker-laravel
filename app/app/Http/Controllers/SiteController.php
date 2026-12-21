@@ -18,7 +18,7 @@ class SiteController extends Controller
 
     public function webglSpace()
     {
-        return "webgl-space";
+        return view('webgl-space');
     }
 
     public function sendEmail()

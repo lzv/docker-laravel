@@ -17,5 +17,13 @@
     "выстрел": "shoot",
     "Счет": "Score",
     "ИГРА ЗАВЕРШЕНА": "GAME OVER",
-    "Играть заново": "Play again"
+    "Играть заново": "Play again",
+    "WebGL - Космос": "WebGL - Space",
+    "ускорение вперед": "accelerate forward",
+    "слабое ускорение назад": "slow reverse acceleration",
+    "вращение вокруг своей оси": "roll around own axis",
+    "стрелки - поворот вверх, вниз, влево, вправо": "arrow keys - turn up, down, left, right",
+    "Вектор скорости": "Velocity vector",
+    "Вектор направления": "Direction vector",
+    "показывать координатные оси": "show coordinate axes"
 }
