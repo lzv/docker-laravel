@@ -1,4 +1,4 @@
-@props(['title', 'show_left_menu', 'keywords' => '', 'description' => ''])
+@props(['title', 'show_left_menu', 'keywords' => '', 'description' => '', 'prose' => true])
 
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -31,16 +31,14 @@
                 <x-left-menu />
             @endif
 
-            <main class="prose prose-sm prose-corrections max-w-none px-7.5 grow min-w-0">
+            <main class="@if ($prose) prose prose-sm prose-corrections @endif max-w-none px-7.5 grow min-w-0">
                 {{ $slot }}
             </main>
 
         </div>
 
         <footer class="min-h-12.5 border-t border-t-[#ddd] border-t-solid content-center text-center">
-            ©LzV
-            Все права на контент сайта и его исходный код принадлежат исключительно автору сайта.<br />
-            Разрешается цитирование контента с обязательным указанием ссылки на сайт.
+            ©LzV {{ __('site.footer-message1') }} <br /> {{ __('site.footer-message2') }}
         </footer>
 
     </div>

@@ -115,4 +115,10 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    Адрес, на который будут отправляться сообщения от посетителей сайта.
+    Если адрес пуст, сообщения не будут отправляться.
+    */
+
+    'address-for-messages' => env('MAIL_ADDRESS_FOR_MESSAGES', ''),
 ];

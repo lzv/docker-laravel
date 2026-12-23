@@ -17,7 +17,9 @@ Route::middleware([SetLocale::class])->group(function () {
 
     Route::get('/webgl-space', [SiteController::class, 'webglSpace']);
 
-    Route::get('/send-email', [SiteController::class, 'sendEmail']);
+    Route::get('/send-email', [SiteController::class, 'emailForm'])->name('create.email');
+
+    Route::post('/send-email', [SiteController::class, 'sendEmail'])->name('send.email');
 });
 
 Route::get('/locale/{locale}', function (string $locale) {

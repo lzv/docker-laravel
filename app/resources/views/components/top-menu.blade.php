@@ -3,7 +3,7 @@
 <nav class="top-row-menu">
     <ul>
 
-        <li @class(['menu-head', 'active' => request()->is('/')])><a href="/">Главная</a></li>
+        <li @class(['menu-head', 'active' => request()->is('/')])><a href="/">{{ __('Главная') }}</a></li>
 
         @foreach ($items as $item)
             @switch($item->type)

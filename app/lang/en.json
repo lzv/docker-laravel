@@ -1,5 +1,6 @@
 {
     "Мой домашний сайт": "My home site",
+    "Главная": "Main page",
     "Прямой url": "Direct url",
     "Маршрут": "Route",
     "Заголовок без ссылки": "Header without link",
@@ -25,5 +26,15 @@
     "стрелки - поворот вверх, вниз, влево, вправо": "arrow keys - turn up, down, left, right",
     "Вектор скорости": "Velocity vector",
     "Вектор направления": "Direction vector",
-    "показывать координатные оси": "show coordinate axes"
+    "показывать координатные оси": "show coordinate axes",
+    "Отправка сообщения автору сайта": "Send message to the site author",
+    "Отметьте, если вы не робот": "Check this box if you are not a robot",
+    "От 10 до 1000 символов.": "From 10 to 1000 characters.",
+    "Сообщение должно быть от 10 до 1000 символов.": "The message must be from 10 to 1000 characters.",
+    "Сообщение": "Message",
+    "Отправить": "Send",
+    "Сообщение не может быть пустым.": "The message cannot be empty.",
+    "Пожалуйста, отметьте галочку, что вы не робот.": "Please check the box to confirm you are not a robot.",
+    "Извините, роботам нельзя отправлять сообщения.": "Sorry, robots are not allowed to send messages.",
+    "Сообщение успешно отправлено.": "Message sent successfully."
 }
