@@ -134,6 +134,23 @@ services:
       - PMA_PASSWORD_FILE=/run/secrets/db-root-password
       - UPLOAD_LIMIT=256M
 
+  mailpit:
+    # Документация по образу: https://hub.docker.com/r/axllent/mailpit
+    image: axllent/mailpit:v1.35
+    restart: unless-stopped
+    # Если понадобится сохранять письма между запусками
+    # volumes:
+    #   - ./mailpit_data:/data
+    ports:
+      - "8025:8025" # Веб-интерфейс и REST API
+      # - "1025:1025" # SMTP-сервер, доступен внутри сети docker
+    environment:
+      # TZ: UTC
+      # MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 500
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
 volumes:
   app-storage:
   db-data:
